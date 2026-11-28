@@ -28,6 +28,8 @@ func (e *Executor) ExecuteDelete(stmt *parser.DeleteStatement) (*Result, error) 
 		return nil, err
 	}
 
+	e.ExecuteSave()
+
 	return &Result{
 		RowsAffected: deleted,
 		Message:      "Rows deleted",

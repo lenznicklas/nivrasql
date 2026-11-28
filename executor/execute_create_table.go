@@ -19,10 +19,11 @@ func (e *Executor) ExecuteCreateTable(stmt *parser.CreateTableStatement) (*Resul
 		stmt.Table,
 		cols,
 	)
-
 	if err != nil {
 		return nil, err
 	}
+
+	e.ExecuteSave()
 
 	return &Result{
 		Message: "Table created",

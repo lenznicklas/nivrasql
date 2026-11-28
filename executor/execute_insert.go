@@ -11,6 +11,8 @@ func (e *Executor) ExecuteInsert(stmt *parser.InsertStatement) (*Result, error) 
 		return nil, err
 	}
 
+	e.ExecuteSave()
+
 	return &Result{
 		RowsAffected: 1,
 		Message:      "Row inserted",

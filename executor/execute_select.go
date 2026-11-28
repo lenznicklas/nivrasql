@@ -40,6 +40,8 @@ func (e *Executor) ExecuteSelect(stmt *parser.SelectStatement) (*Result, error) 
 		}
 	}
 
+	e.ExecuteSave()
+
 	return &Result{
 		Columns: cols,
 		Rows:    rows,
