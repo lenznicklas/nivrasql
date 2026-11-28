@@ -47,7 +47,7 @@ func (t *Table) Select(columns []string, condition *Condition) ([]Row, error) {
 
 	result := []Row{}
 
-	for _, row := range t.Rows {
+	for _, row := range rows {
 		newRow := Row{}
 
 		for _, index := range indices {
