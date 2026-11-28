@@ -10,7 +10,7 @@ func (e *Executor) ExecuteDelete(stmt *parser.DeleteStatement) (*Result, error) 
 	table, exists := e.Database.Tables[stmt.Table]
 
 	if !exists {
-		return nil, fmt.Errorf("table %s does not exist", table.Name)
+		return nil, fmt.Errorf("table %s does not exist", stmt.Table)
 	}
 
 	var condition *engine.Condition

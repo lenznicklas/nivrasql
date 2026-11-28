@@ -57,7 +57,13 @@ func (l *Lexer) Lex() error {
 				l.AddToken(Greater, ">")
 			}
 		case '\'':
-			token, err := l.ReadString()
+			token, err := l.ReadString('\'')
+			if err != nil {
+				return err
+			}
+			l.Tokens = append(l.Tokens, token)
+		case '"':
+			token, err := l.ReadString('"')
 			if err != nil {
 				return err
 			}
@@ -133,11 +139,11 @@ func (l *Lexer) ReadNumber() Token {
 	return Token{tokenType, l.Command[start:l.Position]}
 }
 
-func (l *Lexer) ReadString() (Token, error) {
+func (l *Lexer) ReadString(sign byte) (Token, error) {
 	l.Position++
 	start := l.Position
 
-	for l.Position < len(l.Command) && l.Command[l.Position] != '\'' {
+	for l.Position < len(l.Command) && l.Command[l.Position] != sign {
 		l.Position++
 	}
 

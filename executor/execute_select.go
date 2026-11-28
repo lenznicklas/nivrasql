@@ -33,7 +33,7 @@ func (e *Executor) ExecuteSelect(stmt *parser.SelectStatement) (*Result, error) 
 	cols := stmt.Columns
 
 	if len(cols) == 1 && cols[0] == "*" {
-		cols := []string{}
+		cols = []string{}
 
 		for _, col := range table.Columns {
 			cols = append(cols, col.Name)
